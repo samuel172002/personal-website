@@ -25,10 +25,16 @@
   a[data-panel]:active { scale: .99; }
   .btn { transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms; }
   .btn:active { transform: translateY(0) scale(.98); transition-duration: 80ms; }
-  .ul-grow { position: relative; text-decoration: none; }
-  .ul-grow::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; transform: scaleX(.4); transform-origin: left; opacity: .4; transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms; }
-  @media (hover: hover) { .ul-grow:hover::after { transform: scaleX(1); opacity: 1; } }
-  .ul-grow:focus-visible::after { transform: scaleX(1); opacity: 1; }
+  /* Filled accent button — the one call to action that should outrank the outlined ones. */
+  .btn-feature { background: var(--color-accent); border-color: var(--color-accent); color: #12141f; box-shadow: 0 0 34px rgba(145,132,217,.45); }
+  @media (hover: hover) { .btn-feature:hover { background: var(--color-accent-400); border-color: var(--color-accent-400); box-shadow: 0 0 44px rgba(145,132,217,.62); } }
+  .btn-feature:active { background: var(--color-accent-500); border-color: var(--color-accent-500); }
+  /* Narrow phones: the hero buttons stack full width instead of wrapping raggedly.
+     !important because the row carries its flex rules inline. */
+  @media (max-width: 380px) {
+    [data-hero="5"] { flex-direction: column !important; align-items: stretch !important; }
+    [data-hero="5"] .btn { width: 100%; }
+  }
   *:focus-visible { transition: none !important; }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -96,7 +102,7 @@
     <div data-hero="5" style="position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center;">
       <a class="btn btn-primary" href="mailto:samueljerome2002@gmail.com?subject=February%202027%20start" style="padding: 12px 30px; white-space: nowrap;">Break it →</a>
       <a class="btn btn-ghost" href="#work" style="padding: 12px 22px; color: var(--color-neutral-400); white-space: nowrap;">See the work</a>
-      <a href="newsletter.html" class="ul-grow" style="padding: 12px 6px; font-family: var(--font-heading); font-weight: 500; font-size: 15px; color: #20D9FF; white-space: nowrap;">Watch me try →</a>
+      <a class="btn btn-feature" href="https://www.youtube.com/@TheLateNightAIShow" target="_blank" rel="noopener noreferrer" style="padding: 13px 28px; font-size: 15px; text-align: center;">Subscribe — The Late Night AI Show →</a>
     </div>
     <p data-hero="6" style="position: relative; margin: 0; max-width: 46ch; font-size: {{ availSize }}; color: {{ availColor }}; letter-spacing: .02em;">M.S. Artificial Intelligence, University of North Texas · Available February 2027 · Open to relocation · Eligible to work in the U.S. on OPT</p>
   </section>
@@ -479,7 +485,7 @@ class Component extends DCLogic {
     // Used instead of the above once TARGET_DATE has passed, for the lines
     // that name the deadline. Anything missing here falls back to taglines.
     const expiredTaglines = {
-      'A job offer is the only thing that breaks this clock.': 'December 11 came and went. A job offer is still the only thing that breaks this clock.',
+      'A job offer is the only thing that breaks this clock.': 'The challenge: land a job before my graduation date. Did I make it? Find out in the announcement video.',
       'You can end it sooner.': 'The countdown is over. You can still be the one who ends it.',
     };
     const key = this.props.tagline || 'A job offer is the only thing that breaks this clock.';
