@@ -85,7 +85,7 @@
       <sc-if value="{{ clockExpired }}">
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(clamp(52px, 11vw, 116px) + 30px);">
           <span style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(26px, 6.2vw, 68px); line-height: 1.05; letter-spacing: -.02em; text-align: center; text-wrap: balance; max-width: 18ch; color: {{ digitColor }}; text-shadow: {{ digitGlow }};">THE CLOCK RAN OUT</span>
-          <span style="margin-top: 14px; font-size: 10px; letter-spacing: .3em; text-align: center; color: var(--color-neutral-500);">{{ announcementLabel }}</span>
+          <span style="margin-top: 22px; font-size: clamp(14px, 4.2vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: .1em; text-align: center; color: var(--color-text);">{{ announcementLabel }}</span>
         </div>
       </sc-if>
     </div>
